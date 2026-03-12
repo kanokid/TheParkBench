@@ -39,8 +39,13 @@ label start:
 
 label approachperson:
 
-label sitandrelax:
 
+label sitandrelax:
+    a "Meh, I'm not taking the risk of an awkward conversation."
+
+    "You sat and relaxed, Game Over"
+
+    return
 
     # This ends the game.
 
