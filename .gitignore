@@ -1,0 +1,10 @@
+# Ren'Py
+**/*.rpyc
+**/*.rpymc
+**/cache/
+**/saves/
+
+# Logs and temp files
+errors.txt
+log.txt
+traceback.txt
