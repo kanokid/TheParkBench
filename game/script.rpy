@@ -7,55 +7,98 @@ define h = Character("Henry") # The first character, he is sitting on a bench
 define a = Character("Andrew") # The second character, they sit down and ask whether or not to approach the other person on the bench
 
 # The game starts here.
+image park:
+    "images/park.jpg"
+    zoom 7.5
 
+image andrew normal:
+    "images/andrew.png"
+    zoom 3
+
+image bg bench:
+    "images/bg bench person.jpg"
+    zoom 1.5
 label start:
 
     # Show a background. This uses a placeholder by default, but you can
     # add a file (named either "bg room.png" or "bg room.jpg") to the
     # images directory to show it.
 
-    scene bg room
+    scene park
 
     # This shows a character sprite. A placeholder is used, but you can
     # replace it by adding a file named "eileen happy.png" to the images
     # directory.
 
-    # show eileen happy
+    show andrew normal
 
-    a "Ah... such a beautiful day outside to take a stroll outside in Central Park."
+    a "Ah... such a beautiful day outside to take a run outside in Central Park."
+    a "but it's so hot out here. I feel like I'm going to sweat a river."
 
     ##### This section is part of the storyline for later #####
+    a "Man, I'm starving and so thirsty. I've been out here running for 3 hours. I'm going to stop for a lunch break now."
 
-    "You think the person next to you is an old friend from high school whose name is Henry."
+    "You sit on a bench near you, with someone sitting beside you."
+    scene bg bench
+
+    show andrew normal:
+        xalign 0.25
+        yalign 1.0
+    a "I think the person sitting beside me is Henry, a friend of mine from high school."
+    a "Should I say something to them, or is that a stupid idea?"
 
     menu:
-        "What do you want to do?"
+        a "Should I approach the person beside me who I think is Henry, or should I just sit and relax, and not take the risk?"
 
-        "Approach the person beside you who looks familiar.":
+        "Approach the person who is sitting beside me.":
             jump approachperson
-        "Just sit and relax.":
+        "Sit and chill.":
             jump sitandrelax
 
 label approachperson:
-    "You approach the person beside you who you think is definitely Henry."
+    "I guess I'll approach the person beside me who I think is Henry."
 
     menu:
+
         "What will you say to him?"
 
         "Talk about the beautiful weather and views of Central Park.":
-            jump start
 
-        "Ask how their week has been going."
-            jump start
+            jump weatherandviews
+
+        "Ask how their week has been going.":
+
+            jump weekconversation
+
+        #"Talk about the big headlines from the news.":
+            #jump 1
 
 
 label sitandrelax:
-    a "Meh, it's not worth taking the risk of approaching a stranger and looking awkward."
+    a "Meh, I don't want to take the risk of approaching a stranger and looking awkward."
 
-    "You sat down and relaxed, Game Over"
+    "You sat down and relaxed, Game Over."
 
-    return
+    jump end
 
-    # This ends the game.
+label weatherandviews:
+    a "Ah, what a beautiful day to enjoy the view and the nice weather. Wouldn't you agree?"
+    h "I agree. This weather is so nice to just relax in this beautiful park."
 
-    # return
+    jump end
+
+label weekconversation:
+    a "Hey, how has your week been going?"
+
+label end:
+    menu:
+
+        "Would you like to play again?"
+
+        "Yes":
+
+            jump start
+
+        "No":
+
+            return
