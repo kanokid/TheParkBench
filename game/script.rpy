@@ -4,8 +4,9 @@
 # name of the character.
 
 define h = Character("Henry") # The first character, he is sitting on a bench
-define a = Character("Andrew") # The second character, they sit down and ask whether or not to approach the other person on the bench
+define a = Character("[player]") # The second character, they sit down and ask whether or not to approach the other person on the bench
 
+define music = ["music/park.mp3", "music/park2.mp3", "music/forest.mp3"]
 # The game starts here.
 image park:
     "images/park.jpg"
@@ -18,6 +19,7 @@ image andrew normal:
 image bg bench:
     "images/bg bench person.jpg"
     zoom 1.5
+
 label start:
 
     # Show a background. This uses a placeholder by default, but you can
@@ -26,9 +28,14 @@ label start:
 
     scene park
 
+    $bgm = renpy.random.choice(music)
+    play music bgm fadein 1
+
     # This shows a character sprite. A placeholder is used, but you can
     # replace it by adding a file named "eileen happy.png" to the images
     # directory.
+
+    $player = renpy.input(prompt="Welcome to The Park Bench! Can you please tell me your name so I know what to call you?")
 
     show andrew normal
 
