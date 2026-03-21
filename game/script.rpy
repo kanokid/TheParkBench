@@ -6,7 +6,7 @@
 define h = Character("Henry") # The first character, he is sitting on a bench
 define a = Character("[player]") # The second character, they sit down and ask whether or not to approach the other person on the bench
 
-define music = ["music/park.mp3", "music/park2.mp3", "music/forest.mp3"]
+define music = ["music/park.mp3", "music/forest.mp3"]
 # The game starts here.
 image park:
     "images/park.jpg"
@@ -34,16 +34,16 @@ label start:
     # This shows a character sprite. A placeholder is used, but you can
     # replace it by adding a file named "eileen happy.png" to the images
     # directory.
-
-    $player = renpy.input(prompt="Welcome to The Park Bench! Can you please tell me your name so I know what to call you?")
+    "Welcome to The Park Bench!"
+    $player = renpy.input(prompt="Can you please tell me your name so I know what to call you?")
 
     show andrew normal
 
     a "Ah... such a beautiful day outside to take a run outside in Central Park."
     a "but it's so hot out here. I feel like I'm going to sweat a river."
-
+    a "My legs are starting to feel like lead, and this sun is absolutely relentless. I really need to find some shade before I melt into the pavement."
     ##### This section is part of the storyline for later #####
-    a "Man, I'm starving and so thirsty. I've been out here running for 3 hours. I'm going to stop for a lunch break now."
+    a "and I'm starving and super thirsty. I've been out here running in this sun for 3 hours. I'm going to stop for a lunch break now."
 
     "You sit on a bench near you, with someone sitting beside you."
     scene bg bench
@@ -63,7 +63,7 @@ label start:
             jump sitandrelax
 
 label approachperson:
-    "I guess I'll approach the person beside me who I think is Henry."
+    "I guess I'll approach the person beside me."
 
     menu:
 
@@ -96,7 +96,9 @@ label weatherandviews:
 
 label weekconversation:
     a "Hey, how has your week been going?"
-
+    h "Good. I have a lot of stuff I have to get done at my job though."
+    a "Well, you're going to have that sometimes."
+    a "But you can't change that stuff, so think of the positives of the stuff that happened during the week, like this nice weather."
 label end:
     menu:
 
